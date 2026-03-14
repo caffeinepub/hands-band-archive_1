@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0rem;
+    --background: 0.08 0.002 60;
+    --foreground: 0.92 0.01 85;
+    --card: 0.12 0.004 60;
+    --card-foreground: 0.88 0.01 85;
+    --popover: 0.12 0.004 60;
+    --popover-foreground: 0.88 0.01 85;
+    --primary: 0.88 0.01 85;
+    --primary-foreground: 0.08 0.002 60;
+    --secondary: 0.18 0.006 60;
+    --secondary-foreground: 0.75 0.01 85;
+    --muted: 0.16 0.003 60;
+    --muted-foreground: 0.52 0.005 60;
+    --accent: 0.65 0.08 240;
+    --accent-foreground: 0.92 0.01 85;
+    --destructive: 0.55 0.18 20;
+    --destructive-foreground: 0.92 0.01 85;
+    --border: 0.25 0.005 60;
+    --input: 0.2 0.004 60;
+    --ring: 0.65 0.08 240;
+    --chart-1: 0.65 0.08 240;
+    --chart-2: 0.85 0.12 85;
+    --chart-3: 0.8 0.06 10;
+    --chart-4: 0.55 0.18 20;
+    --chart-5: 0.52 0.005 60;
+    --sidebar: 0.1 0.003 60;
+    --sidebar-foreground: 0.88 0.01 85;
+    --sidebar-primary: 0.88 0.01 85;
+    --sidebar-primary-foreground: 0.08 0.002 60;
+    --sidebar-accent: 0.16 0.003 60;
+    --sidebar-accent-foreground: 0.75 0.01 85;
+    --sidebar-border: 0.25 0.005 60;
+    --sidebar-ring: 0.65 0.08 240;
+    --band-yellow: 0.85 0.12 85;
+    --band-pink: 0.8 0.06 10;
+    --band-blue: 0.65 0.08 240;
+    --band-red: 0.55 0.18 20;
+  }
+
+  * {
+    border-color: oklch(var(--border));
+  }
+
+  body {
+    background-color: oklch(var(--background));
+    color: oklch(var(--foreground));
+    font-family: "Courier New", Courier, monospace;
+    -webkit-font-smoothing: antialiased;
+    cursor: crosshair;
+  }
+
+  ::selection {
+    background: oklch(0.65 0.08 240 / 0.3);
+    color: oklch(0.92 0.01 85);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.08 0.002 60);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.3 0.005 60);
+  }
+}
+
+@layer components {
+  .grain-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 128px 128px;
+    mix-blend-mode: overlay;
+  }
+
+  .scan-lines {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      oklch(0 0 0 / 0.03) 2px,
+      oklch(0 0 0 / 0.03) 4px
+    );
+  }
+
+  @keyframes glitch {
+    0%,
+    90%,
+    100% {
+      transform: translate(0, 0);
+    }
+    91% {
+      transform: translate(-2px, 1px);
+      clip-path: inset(20% 0 30% 0);
+    }
+    93% {
+      transform: translate(2px, -1px);
+      clip-path: inset(60% 0 10% 0);
+    }
+    95% {
+      transform: translate(-1px, 0);
+      clip-path: inset(40% 0 50% 0);
+    }
+    97% {
+      transform: translate(1px, 1px);
+    }
+  }
+
+  .glitch {
+    animation: glitch 6s infinite;
+    position: relative;
+  }
+
+  .glitch::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: oklch(var(--band-blue));
+    clip-path: inset(40% 0 50% 0);
+    animation: glitch 6s infinite reverse;
+    opacity: 0.7;
+  }
+
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    92% {
+      opacity: 1;
+    }
+    93% {
+      opacity: 0.85;
+    }
+    94% {
+      opacity: 1;
+    }
+    96% {
+      opacity: 0.92;
+    }
+  }
+
+  .flicker {
+    animation: flicker 8s infinite;
+  }
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .cursor-blink::after {
+    content: "_";
+    animation: blink 1s infinite;
+  }
+
+  .archive-card {
+    background: oklch(var(--card));
+    border: 1px solid oklch(var(--border));
+    padding: 1.25rem;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: crosshair;
+  }
+
+  .archive-card:hover {
+    border-color: oklch(var(--foreground));
+    background: oklch(0.14 0.004 60);
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid oklch(var(--border));
+    color: oklch(var(--muted-foreground));
+    display: inline-block;
+  }
+
+  .tag:hover {
+    border-color: oklch(var(--foreground));
+    color: oklch(var(--foreground));
+  }
+
+  .section-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: oklch(var(--muted-foreground));
+    border-bottom: 1px solid oklch(var(--border));
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .nav-link {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: oklch(var(--muted-foreground));
+    transition: color 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: oklch(var(--foreground));
+  }
+
+  .nav-link.active {
+    color: oklch(var(--foreground));
+  }
+}
