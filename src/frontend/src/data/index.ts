@@ -1,15 +1,22 @@
 export const bands = [
   {
     id: "hands",
-    name: "HANDS",
+    name: "THE HAND",
     slug: "hands",
     genres: ["post-punk", "no-wave", "experimental"],
     formed: "2018",
-    location: "Tokyo, JP",
+    location: "Brooklyn, NY, US",
     status: "active",
     description:
-      "Dissonant guitar work layered over motorik rhythms. Evidence collected. Ongoing investigation.",
-    members: ["A.K.", "M.T.", "R.H."],
+      "Dissonant guitar work layered over motorik rhythms. Led by vocalist Joe Singer, The Hand have been carving out a singular sound in the Brooklyn underground since 2018. Evidence collected. Ongoing investigation.",
+    members: [
+      "Joe Singer (vocals)",
+      "A.K. (guitar)",
+      "M.T. (bass)",
+      "R.H. (drums)",
+    ],
+    address: "123 Kent Ave, Brooklyn, NY 11249",
+    email: "thehand.band@gmail.com",
     color: "band-yellow",
   },
   {
@@ -80,10 +87,10 @@ export const shows = [
   {
     id: "show-001",
     bandId: "hands",
-    bandName: "HANDS",
+    bandName: "THE HAND",
     date: "2024-03-15",
-    venue: "Club Quattro",
-    city: "Tokyo, JP",
+    venue: "Baby's All Right",
+    city: "Brooklyn, NY, US",
     notes: "Full set. New material debuted.",
     setlist: ["Track 1", "Track 2", "Track 3", "Track 4 (new)", "Track 5"],
   },
@@ -100,10 +107,10 @@ export const shows = [
   {
     id: "show-003",
     bandId: "hands",
-    bandName: "HANDS",
+    bandName: "THE HAND",
     date: "2024-01-20",
-    venue: "Soup",
-    city: "Tokyo, JP",
+    venue: "Market Hotel",
+    city: "Brooklyn, NY, US",
     notes: "Early show. Sparse crowd but intense.",
     setlist: ["Track 1", "Track 3", "Cover", "Track 2"],
   },
@@ -132,13 +139,13 @@ export const shows = [
 export const posts = [
   {
     id: "post-001",
-    slug: "field-notes-tokyo",
-    title: "Field Notes: Tokyo Underground, Winter 2024",
+    slug: "field-notes-brooklyn",
+    title: "Field Notes: Brooklyn Underground, Winter 2024",
     date: "2024-03-20",
     excerpt:
       "Three shows in four nights. Notes on what the underground sounds like when the city is cold.",
-    content: `Three shows in four nights. Notes on what the underground sounds like when the city is cold.\n\nThe first night was HANDS at Club Quattro. New material. The guitar was more sparse than expected — long silences held with confidence. The bass moved through the room like something physical.\n\nSecond night: a basement venue I won't name. Two bands I didn't recognize. Both worth finding.\n\nThird and fourth nights ran together. By the end I had stopped taking notes and started just listening.`,
-    tags: ["field-notes", "tokyo", "live"],
+    content: `Three shows in four nights. Notes on what the underground sounds like when the city is cold.\n\nThe first night was THE HAND at Baby's All Right. New material. Joe Singer moved like the room owed him something — long silences held with confidence. The bass moved through the room like something physical.\n\nSecond night: a basement venue I won't name. Two bands I didn't recognize. Both worth finding.\n\nThird and fourth nights ran together. By the end I had stopped taking notes and started just listening.`,
+    tags: ["field-notes", "brooklyn", "live"],
     bandId: "hands",
   },
   {

@@ -12,9 +12,9 @@ export function HomePage() {
       <section className="pt-32 pb-20 px-6 max-w-5xl mx-auto">
         <h1
           className="glitch text-5xl md:text-7xl font-bold tracking-tighter uppercase mb-4"
-          data-text="HANDS"
+          data-text="THE HAND"
         >
-          HANDS
+          THE HAND
         </h1>
         <div
           className="text-2xl md:text-3xl uppercase tracking-widest"

@@ -83,6 +83,26 @@ export function BandPage() {
           {band.description}
         </p>
 
+        {"address" in band && band.address && (
+          <div className="mb-6">
+            <div className="section-title">CONTACT & LOCATION</div>
+            <p
+              className="text-xs"
+              style={{ color: "oklch(var(--muted-foreground))" }}
+            >
+              {band.address}
+            </p>
+            {"email" in band && band.email && (
+              <p
+                className="text-xs mt-1"
+                style={{ color: "oklch(var(--muted-foreground))" }}
+              >
+                {band.email as string}
+              </p>
+            )}
+          </div>
+        )}
+
         <div className="mb-12">
           <div className="section-title">MEMBERS</div>
           <div className="flex flex-wrap gap-3">

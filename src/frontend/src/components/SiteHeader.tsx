@@ -22,10 +22,10 @@ export function SiteHeader() {
       <Link
         to="/"
         className="glitch text-sm font-bold tracking-widest uppercase no-underline text-white"
-        data-text="HANDS — ARCHIVE"
+        data-text="THE HAND — ARCHIVE"
         data-ocid="header.link"
       >
-        HANDS — ARCHIVE
+        THE HAND — ARCHIVE
       </Link>
       <nav className="flex items-center gap-2" aria-label="Main navigation">
         <Link
