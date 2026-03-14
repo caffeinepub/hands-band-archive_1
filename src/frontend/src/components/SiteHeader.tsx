@@ -91,6 +91,18 @@ export function SiteHeader() {
           Contact
         </Link>
 
+        {/* Enter Archive CTA */}
+        <span className="text-white/30 text-xs ml-1 select-none">|</span>
+        <a
+          href="https://conventional-copper-ote-draft.caffeine.xyz/portal"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs uppercase tracking-widest px-4 py-1.5 font-bold border-2 border-orange-400 text-orange-400 hover:bg-orange-400 hover:text-black transition-all duration-200 ml-1"
+          data-ocid="nav.enter_archive.button"
+        >
+          ⬡ Enter Archive
+        </a>
+
         {/* Theme variant links */}
         <span className="text-white/30 text-xs ml-1 select-none">|</span>
         <TooltipProvider delayDuration={150}>
