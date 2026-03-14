@@ -1,24 +1,34 @@
 import { useNavigate } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
 
 const NAV_LINKS = [
   { label: "HOME", to: "/home" as const },
-  { label: "ARCHIVE", to: "/archive" as const },
-  { label: "BLOG", to: "/blog" as const },
-  { label: "SEARCH", to: "/search" as const },
+  { label: "ABOUT", to: "/about" as const },
+  { label: "MEMBERS", to: "/members" as const },
+  { label: "MUSIC", to: "/music" as const },
+  { label: "UPDATES", to: "/updates" as const },
+  { label: "CONTACT", to: "/contact" as const },
 ];
 
-const YOUTUBE_URL = "https://www.youtube.com/@handsband";
+type NavTo =
+  | "/home"
+  | "/about"
+  | "/members"
+  | "/music"
+  | "/updates"
+  | "/contact";
+
+const YOUTUBE_URL = "https://youtu.be/YE6fTTwyDTc?si=AAhPR_nsovovDHUP";
 
 export function LandingPage() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const qrValue = `${origin}/home`;
+  const qrValue = encodeURIComponent(`${origin}/home`);
+  const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${qrValue}&bgcolor=000000&color=ffffff&format=svg`;
 
-  function handleNav(to: "/home" | "/archive" | "/blog" | "/search") {
+  function handleNav(to: NavTo) {
     setOpen(false);
     navigate({ to });
   }
@@ -28,7 +38,6 @@ export function LandingPage() {
       className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden"
       style={{ fontFamily: "'JetBrains Mono', monospace" }}
     >
-      {/* subtle scan-line texture */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -38,7 +47,6 @@ export function LandingPage() {
         }}
       />
 
-      {/* QR container */}
       <button
         type="button"
         className="relative z-10 flex flex-col items-center gap-4 group cursor-pointer bg-transparent border-0 p-0"
@@ -53,23 +61,22 @@ export function LandingPage() {
             boxShadow: "0 0 40px rgba(255,255,255,0.05)",
           }}
         >
-          <QRCodeSVG
-            value={qrValue}
-            size={220}
-            bgColor="#000000"
-            fgColor="#ffffff"
-            level="M"
+          <img
+            src={qrSrc}
+            alt="QR code — scan to visit The Hand"
+            width={220}
+            height={220}
+            style={{ display: "block" }}
           />
         </div>
         <span
           className="text-xs tracking-widest uppercase text-white/40 group-hover:text-white/70 transition-colors"
           style={{ letterSpacing: "0.35em" }}
         >
-          HANDS — ARCHIVE / SCAN OR CLICK
+          THE HAND / SCAN OR CLICK
         </span>
       </button>
 
-      {/* Navigation modal */}
       {open && (
         // biome-ignore lint/a11y/useKeyWithClickEvents: modal backdrop dismiss
         <div

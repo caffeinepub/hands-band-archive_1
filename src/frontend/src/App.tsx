@@ -5,14 +5,25 @@ import { QRWidget } from "./components/QRWidget";
 import { ScanLines } from "./components/ScanLines";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
-import { ArchivePage } from "./pages/ArchivePage";
-import { BandPage } from "./pages/BandPage";
-import { BlogPage } from "./pages/BlogPage";
-import { BlogPostPage } from "./pages/BlogPostPage";
+import { AboutPage } from "./pages/AboutPage";
+import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
 import { LandingPage } from "./pages/LandingPage";
-import { SearchPage } from "./pages/SearchPage";
-import { ShowPage } from "./pages/ShowPage";
+import { MembersPage } from "./pages/MembersPage";
+import { MusicPage } from "./pages/MusicPage";
+import { UpdatesPage } from "./pages/UpdatesPage";
+
+function RootLayoutNoHeader() {
+  return (
+    <div>
+      <GrainOverlay />
+      <ScanLines />
+      <main>
+        <Outlet />
+      </main>
+    </div>
+  );
+}
 
 function RootLayout() {
   return (
@@ -29,58 +40,72 @@ function RootLayout() {
   );
 }
 
-const rootRoute = createRootRoute({ component: RootLayout });
+const rootRoute = createRootRoute();
+
+const noHeaderLayout = createRoute({
+  getParentRoute: () => rootRoute,
+  id: "no-header",
+  component: RootLayoutNoHeader,
+});
+
+const withHeaderLayout = createRoute({
+  getParentRoute: () => rootRoute,
+  id: "with-header",
+  component: RootLayout,
+});
 
 const landingRoute = createRoute({
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => noHeaderLayout,
   path: "/",
   component: LandingPage,
 });
+
 const homeRoute = createRoute({
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => withHeaderLayout,
   path: "/home",
   component: HomePage,
 });
-const archiveRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/archive",
-  component: ArchivePage,
+
+const aboutRoute = createRoute({
+  getParentRoute: () => withHeaderLayout,
+  path: "/about",
+  component: AboutPage,
 });
-const bandRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/bands/$slug",
-  component: BandPage,
+
+const membersRoute = createRoute({
+  getParentRoute: () => withHeaderLayout,
+  path: "/members",
+  component: MembersPage,
 });
-const showRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/shows/$id",
-  component: ShowPage,
+
+const musicRoute = createRoute({
+  getParentRoute: () => withHeaderLayout,
+  path: "/music",
+  component: MusicPage,
 });
-const blogRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/blog",
-  component: BlogPage,
+
+const updatesRoute = createRoute({
+  getParentRoute: () => withHeaderLayout,
+  path: "/updates",
+  component: UpdatesPage,
 });
-const blogPostRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/blog/$slug",
-  component: BlogPostPage,
-});
-const searchRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/search",
-  component: SearchPage,
+
+const contactRoute = createRoute({
+  getParentRoute: () => withHeaderLayout,
+  path: "/contact",
+  component: ContactPage,
 });
 
 const routeTree = rootRoute.addChildren([
-  landingRoute,
-  homeRoute,
-  archiveRoute,
-  bandRoute,
-  showRoute,
-  blogRoute,
-  blogPostRoute,
-  searchRoute,
+  noHeaderLayout.addChildren([landingRoute]),
+  withHeaderLayout.addChildren([
+    homeRoute,
+    aboutRoute,
+    membersRoute,
+    musicRoute,
+    updatesRoute,
+    contactRoute,
+  ]),
 ]);
 
 const router = createRouter({ routeTree });

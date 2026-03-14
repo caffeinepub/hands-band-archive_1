@@ -1,15 +1,18 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import { QRCodeSVG } from "qrcode.react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
-const YOUTUBE_URL = "https://www.youtube.com/@handsband";
+const YOUTUBE_URL = "https://youtu.be/YE6fTTwyDTc?si=AAhPR_nsovovDHUP";
+const QR_IMG_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=60x60&data=${encodeURIComponent(YOUTUBE_URL)}&bgcolor=000000&color=ffffff&format=svg`;
 
-const LINKS = [
-  { label: "HOME", to: "/home" as const, external: false },
-  { label: "ARCHIVE", to: "/archive" as const, external: false },
-  { label: "BLOG", to: "/blog" as const, external: false },
-  { label: "SEARCH", to: "/search" as const, external: false },
+type NavTo = "/home" | "/members" | "/music" | "/updates" | "/contact";
+
+const LINKS: { label: string; to: NavTo; external: boolean }[] = [
+  { label: "HOME", to: "/home", external: false },
+  { label: "MEMBERS", to: "/members", external: false },
+  { label: "MUSIC", to: "/music", external: false },
+  { label: "UPDATES", to: "/updates", external: false },
+  { label: "CONTACT", to: "/contact", external: false },
 ];
 
 export function QRWidget() {
@@ -18,17 +21,15 @@ export function QRWidget() {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Hide on landing page
   if (location.pathname === "/") return null;
 
-  function handleNav(to: "/home" | "/archive" | "/blog" | "/search") {
+  function handleNav(to: NavTo) {
     setOpen(false);
     navigate({ to });
   }
 
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end">
-      {/* Panel */}
       {open && (
         <div
           ref={panelRef}
@@ -86,7 +87,6 @@ export function QRWidget() {
         </div>
       )}
 
-      {/* QR button */}
       <button
         type="button"
         className="flex flex-col items-center gap-1 border border-white/20 hover:border-white/50 p-2 transition-all cursor-pointer bg-black"
@@ -94,12 +94,12 @@ export function QRWidget() {
         data-ocid="qr.toggle"
         aria-label="Toggle QR links"
       >
-        <QRCodeSVG
-          value={YOUTUBE_URL}
-          size={60}
-          bgColor="#000000"
-          fgColor="#ffffff"
-          level="L"
+        <img
+          src={QR_IMG_SRC}
+          alt="QR code"
+          width={60}
+          height={60}
+          style={{ display: "block" }}
         />
         <span
           className="text-white/40 hover:text-white/70"

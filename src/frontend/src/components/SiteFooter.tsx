@@ -1,10 +1,9 @@
 import { useRouterState } from "@tanstack/react-router";
 
-const YOUTUBE_URL = "https://www.youtube.com/@handsband";
+const YOUTUBE_URL = "https://youtu.be/YE6fTTwyDTc?si=9HTRD4pL2wnimWfz";
 
 export function SiteFooter() {
   const { location } = useRouterState();
-  // Hide footer on landing page
   if (location.pathname === "/") return null;
 
   const year = new Date().getFullYear();
@@ -14,10 +13,10 @@ export function SiteFooter() {
   return (
     <footer className="border-t px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
       <span className="text-xs uppercase tracking-widest text-muted-foreground">
-        HANDS — ARCHIVE
+        THE HAND
       </span>
       <span className="text-xs uppercase tracking-widest text-muted-foreground">
-        ONGOING INVESTIGATION
+        BROOKLYN, NY
       </span>
       <div className="flex items-center gap-4">
         <a
